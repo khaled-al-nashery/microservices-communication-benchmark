@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package bench;
+
+service OrderService {
+  rpc GetOrder (OrderRequest) returns (OrderResponse);
+}
+
+message OrderRequest {
+  string order_id = 1;
+}
+
+message Customer {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string tier = 4;
+}
+
+message Item {
+  string sku = 1;
+  string name = 2;
+  int32 qty = 3;
+  int32 unit_price_cents = 4;
+}
+
+message Address {
+  string street = 1;
+  string city = 2;
+  string postal = 3;
+  string country = 4;
+  string method = 5;
+}
+
+message OrderResponse {
+  string order_id = 1;
+  string status = 2;
+  Customer customer = 3;
+  repeated Item items = 4;
+  Address shipping = 5;
+  int64 total_cents = 6;
+  int64 created_at = 7;
+  repeated string tags = 8;
+  string notes = 9;
+}
